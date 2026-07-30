@@ -12,9 +12,9 @@
 
 <br>
 
-**2,368,007 structured Tamil factual claims**
+## 2,368,007 Structured Tamil Factual Claims
 
-Built from **770,000+ Tamil documents** collected from encyclopedic, web and news sources.
+Built from **770,000+ Tamil documents** collected from encyclopedic, web, and news sources.
 
 </div>
 
@@ -24,7 +24,7 @@ Built from **770,000+ Tamil documents** collected from encyclopedic, web and new
 
 TamilFact v2 is a large-scale structured factual claim dataset created for Tamil Natural Language Processing research.
 
-Unlike traditional Tamil corpora that provide raw text, TamilFact transforms documents into machine-readable factual knowledge.
+Unlike traditional Tamil corpora that provide raw text, TamilFact converts documents into machine-readable factual knowledge.
 
 Each record contains:
 
@@ -37,7 +37,7 @@ Each record contains:
 - Quality score
 - Source metadata
 
-TamilFact is designed for:
+Designed for:
 
 - Retrieval-Augmented Generation (RAG)
 - Knowledge Graph construction
@@ -65,8 +65,6 @@ TamilFact is designed for:
 
 # 📂 Dataset Files
 
-The repository contains:
-
 ```
 TamilFact/
 
@@ -82,36 +80,95 @@ TamilFact/
 └── quality_distribution.csv
 ```
 
+---
+
 # ⬇️ Download Dataset
 
-The complete dataset files are hosted in this Hugging Face repository.
+The complete dataset is hosted on Hugging Face:
 
-You can download individual files directly:
+🔗 https://huggingface.co/datasets/akash240510/TamilFact
+
+## Available Files
 
 | File | Description | Size |
 |---|---|---:|
-| `tamilfact_v2.csv` | Complete dataset in CSV format | ~3.2 GB |
-| `tamilfact_v2.jsonl` | Complete dataset in JSONL format | ~3.9 GB |
-| `train.csv` | Training split (80%) | ~2.5 GB |
-| `val.csv` | Validation split (10%) | ~320 MB |
-| `test.csv` | Test split (10%) | ~320 MB |
-| `metrics.json` | Dataset statistics | Small |
-| `source_distribution.csv` | Source statistics | Small |
-| `quality_distribution.csv` | Quality statistics | Small |
+| tamilfact_v2.csv | Full dataset CSV | ~3.2 GB |
+| tamilfact_v2.jsonl | Full JSONL dataset | ~3.9 GB |
+| train.csv | Training split | ~2.5 GB |
+| val.csv | Validation split | ~320 MB |
+| test.csv | Test split | ~320 MB |
+| metrics.json | Dataset statistics | Small |
+| source_distribution.csv | Source distribution | Small |
+| quality_distribution.csv | Quality distribution | Small |
 
 ---
 
-## Option 1 — Hugging Face Datasets Library (Recommended)
+# 🚀 Loading Dataset
+
+## Option 1 — Hugging Face Datasets (Recommended)
 
 Install:
 
 ```bash
 pip install datasets
+```
 
-## Dataset Splits
+Load:
+
+```python
+from datasets import load_dataset
+
+dataset = load_dataset(
+    "akash240510/TamilFact"
+)
+
+print(dataset)
+```
+
+---
+
+## Option 2 — Download Individual Files
+
+Using Hugging Face CLI:
+
+```bash
+pip install huggingface_hub
+
+hf download \
+akash240510/TamilFact \
+--repo-type dataset
+```
+
+Download a specific file:
+
+```bash
+hf download \
+akash240510/TamilFact \
+tamilfact_v2.jsonl \
+--repo-type dataset
+```
+
+---
+
+## Option 3 — Pandas
+
+```python
+import pandas as pd
+
+df = pd.read_csv(
+    "tamilfact_v2.csv",
+    low_memory=False
+)
+
+print(df.head())
+```
+
+---
+
+# 📦 Dataset Splits
 
 | Split | Samples |
-|-|-:|
+|---|---:|
 | Train | 1,894,405 |
 | Validation | 236,801 |
 | Test | 236,801 |
@@ -123,7 +180,7 @@ pip install datasets
 TamilFact combines multiple Tamil resources:
 
 | Source | Claims |
-|-|-:|
+|---|---:|
 | AI4Bharat | 1,624,870 |
 | Tamil Wikipedia | 728,649 |
 | CC100 | 13,289 |
@@ -142,7 +199,7 @@ Each row represents one structured factual claim.
 |-|-|
 | id | Unique claim identifier |
 | claim | Tamil factual statement |
-| subject | Extracted entity subject |
+| subject | Extracted subject |
 | predicate | Relationship |
 | object | Target entity |
 | entities | Named entities |
@@ -161,40 +218,9 @@ Each row represents one structured factual claim.
 
 ---
 
-# 📦 Loading Dataset
-
-## Hugging Face Datasets
-
-```python
-from datasets import load_dataset
-
-dataset = load_dataset(
-    "akash240510/TamilFact"
-)
-
-print(dataset)
-```
-
----
-
-## Using Pandas
-
-```python
-import pandas as pd
-
-df = pd.read_csv(
-    "tamilfact_v2.csv",
-    low_memory=False
-)
-
-print(df.head())
-```
-
----
-
 # 🔎 Example Usage
 
-## Load High Quality Claims
+## High Quality Claims
 
 ```python
 high_quality = df[
@@ -220,9 +246,12 @@ Example:
 
 ```
 சென்னை
- |
+
+   |
 capital_of
- |
+
+   |
+
 தமிழ்நாடு
 ```
 
@@ -230,9 +259,7 @@ capital_of
 
 ## Retrieval Systems
 
-TamilFact can be used as a factual retrieval database.
-
-Applications:
+TamilFact can be used for:
 
 - Semantic search
 - Vector databases
@@ -288,7 +315,7 @@ Dataset Export
 
 # ⭐ Quality Scoring
 
-Each claim receives a score from:
+Each claim receives a quality score:
 
 ```
 0 - 100
@@ -334,7 +361,7 @@ Benefits:
 
 ## Knowledge Graphs
 
-Directly generate graphs from:
+Generate graphs directly from:
 
 ```
 Subject → Predicate → Object
@@ -375,8 +402,6 @@ TamilFact is automatically constructed and may contain:
 
 Confidence scores are heuristic estimates and should not be treated as verified truth labels.
 
-Human verification subsets are planned for future versions.
-
 ---
 
 # 🗺 Roadmap
@@ -389,8 +414,8 @@ Human verification subsets are planned for future versions.
 ✅ SPO generation  
 ✅ Entity extraction  
 ✅ Quality scoring  
-✅ Train/Validation/Test splits  
-✅ Dataset release  
+✅ Dataset splits  
+✅ Public release  
 
 
 ## Future
@@ -456,7 +481,9 @@ Thanks to:
 
 <div align="center">
 
-**TamilFact — Building reliable AI infrastructure for Tamil.**
+## TamilFact
+
+**Building reliable AI infrastructure for Tamil.**
 
 Made by **Akash K A**
 
