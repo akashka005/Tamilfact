@@ -63,6 +63,39 @@ Each record contains:
 Unlike traditional corpora, TamilFact is designed around **facts**, not merely documents.
 
 ---
+
+---
+
+# 📦 Dataset Access
+
+The complete TamilFact v2 dataset is hosted on Hugging Face due to its size.
+
+The repository contains:
+
+- 2.36M structured Tamil factual claims
+- CSV and JSONL formats
+- Train / Validation / Test splits
+- Dataset statistics and metadata
+
+## 🤗 Download Dataset
+
+You can access the full dataset here:
+
+➡️ **Hugging Face Dataset**
+https://huggingface.co/datasets/akash240510/TamilFact
+
+
+## Load with Python
+
+```python
+from datasets import load_dataset
+
+dataset = load_dataset(
+    "akash240510/TamilFact"
+)
+
+print(dataset)
+
 ---
 
 # 📚 Documentation
