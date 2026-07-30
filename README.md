@@ -82,6 +82,32 @@ TamilFact/
 └── quality_distribution.csv
 ```
 
+# ⬇️ Download Dataset
+
+The complete dataset files are hosted in this Hugging Face repository.
+
+You can download individual files directly:
+
+| File | Description | Size |
+|---|---|---:|
+| `tamilfact_v2.csv` | Complete dataset in CSV format | ~3.2 GB |
+| `tamilfact_v2.jsonl` | Complete dataset in JSONL format | ~3.9 GB |
+| `train.csv` | Training split (80%) | ~2.5 GB |
+| `val.csv` | Validation split (10%) | ~320 MB |
+| `test.csv` | Test split (10%) | ~320 MB |
+| `metrics.json` | Dataset statistics | Small |
+| `source_distribution.csv` | Source statistics | Small |
+| `quality_distribution.csv` | Quality statistics | Small |
+
+---
+
+## Option 1 — Hugging Face Datasets Library (Recommended)
+
+Install:
+
+```bash
+pip install datasets
+
 ## Dataset Splits
 
 | Split | Samples |
