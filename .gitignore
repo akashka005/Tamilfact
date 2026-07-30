@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Raw data
+raw/
+cleaned/
+
+# Large archives
+*.zip
+*.bz2
+*.tar
+*.gz
+*.7z
+
+# Dataset outputs
+final/
+
+# HuggingFace cache
+.cache/
+.huggingface/
+
+# Temporary
+tmp/
+temp/

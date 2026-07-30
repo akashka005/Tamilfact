@@ -1,0 +1,24 @@
+# TamilFact — Collector Engine dependencies
+
+# HTTP & parsing
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+trafilatura>=1.6.0
+feedparser>=6.0.10
+
+# PDF extraction
+pdfplumber>=0.10.0
+
+# Config
+pyyaml>=6.0
+
+# Utilities
+tqdm>=4.66.0
+
+# Later (Step 9+)
+# datasets>=2.14.0
+# transformers>=4.35.0
+# sentencepiece>=0.1.99
+# torch>=2.0.0
+# spacy>=3.7.0

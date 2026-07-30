@@ -1,0 +1,239 @@
+# TamilFact — Source Registry v1.0
+# trust: 1-5 | priority: P1/P2/P3/P4 | type: api/rss/dump/pdf/html/download
+
+sources:
+
+  # ── CATEGORY 1: ENCYCLOPEDIAS ──────────────────────────────────────
+  wikipedia:
+    enabled: true
+    type: api
+    trust: 5
+    priority: P1
+    category: encyclopedia
+
+  wikipedia_dump:
+    enabled: true
+    type: dump
+    trust: 5
+    priority: P1
+    category: encyclopedia
+    note: "Needs tawiki-latest-pages-articles.xml.bz2 in project folder"
+
+  wikisource:
+    enabled: true
+    type: api
+    trust: 4
+    priority: P1
+    category: historical
+
+  wiktionary:
+    enabled: true
+    type: api
+    trust: 3
+    priority: P2
+    category: dictionary
+
+  # ── CATEGORY 2: NEWS ───────────────────────────────────────────────
+  bbc_tamil:
+    enabled: true
+    type: rss
+    trust: 5
+    priority: P1
+    category: news
+    feed_url: "https://feeds.bbci.co.uk/tamil/rss.xml"
+
+  hindu_tamil:
+    enabled: true
+    type: rss
+    trust: 5
+    priority: P1
+    category: news
+    feed_url: "https://www.thehindu.com/news/national/tamil-nadu/?service=rss"
+
+  news18_tamil:
+    enabled: true
+    type: rss
+    trust: 4
+    priority: P2
+    category: news
+    feed_url: "https://tamil.news18.com/rss/news.xml"
+
+  dinamalar:
+    enabled: true
+    type: html
+    trust: 4
+    priority: P1
+    category: news
+    note: "Enable in Phase 2"
+
+  dinathanthi:
+    enabled: true
+    type: html
+    trust: 4
+    priority: P1
+    category: news
+
+  dinamani:
+    enabled: true
+    type: html
+    trust: 4
+    priority: P1
+    category: news
+
+  puthiya_thalaimurai:
+    enabled: true
+    type: html
+    trust: 4
+    priority: P2
+    category: news
+
+  oneindia_tamil:
+    enabled: true
+    type: html
+    trust: 3
+    priority: P2
+    category: news
+
+  # ── CATEGORY 3: GOVERNMENT ─────────────────────────────────────────
+  pib_tamil:
+    enabled: true
+    type: rss
+    trust: 5
+    priority: P1
+    category: government
+
+  data_gov_in:
+    enabled: false
+    type: api
+    trust: 5
+    priority: P1
+    category: government
+    note: "Needs API key — set DATA_GOV_API_KEY env var"
+
+  tn_government:
+    enabled: false
+    type: html
+    trust: 5
+    priority: P1
+    category: government
+
+  election_commission:
+    enabled: false
+    type: html
+    trust: 5
+    priority: P1
+    category: government
+
+  # ── CATEGORY 4: EDUCATION ──────────────────────────────────────────
+  tamil_virtual_academy:
+    enabled: false
+    type: html
+    trust: 5
+    priority: P1
+    category: education
+
+  tn_textbooks:
+    enabled: false
+    type: pdf
+    trust: 5
+    priority: P1
+    category: education
+
+  ncert_tamil:
+    enabled: false
+    type: pdf
+    trust: 5
+    priority: P2
+    category: education
+
+  # ── CATEGORY 5: HEALTH ─────────────────────────────────────────────
+  who_tamil:
+    enabled: false
+    type: html
+    trust: 5
+    priority: P2
+    category: health
+
+  mohfw_tamil:
+    enabled: false
+    type: rss
+    trust: 5
+    priority: P2
+    category: health
+
+  unicef_tamil:
+    enabled: false
+    type: html
+    trust: 5
+    priority: P2
+    category: health
+
+  # ── CATEGORY 6: SCIENCE ────────────────────────────────────────────
+  isro:
+    enabled: false
+    type: html
+    trust: 5
+    priority: P2
+    category: science
+
+  vigyan_prasar:
+    enabled: false
+    type: html
+    trust: 4
+    priority: P3
+    category: science
+
+  dst_india:
+    enabled: false
+    type: rss
+    trust: 4
+    priority: P3
+    category: science
+
+  # ── CATEGORY 7: EXISTING DATASETS ─────────────────────────────────
+  ai4bharat:
+    enabled: false
+    type: download
+    trust: 5
+    priority: P1
+    category: corpus
+    note: "pip install datasets required"
+
+  indiccorp:
+    enabled: false
+    type: download
+    trust: 5
+    priority: P1
+    category: corpus
+
+  flores:
+    enabled: false
+    type: download
+    trust: 5
+    priority: P2
+    category: corpus
+    note: "Small but very clean parallel sentences"
+
+  wikiann:
+    enabled: false
+    type: download
+    trust: 5
+    priority: P2
+    category: corpus
+    note: "Named entities — essential for entity-level attack robustness"
+
+  oscar:
+    enabled: false
+    type: download
+    trust: 3
+    priority: P4
+    category: corpus
+    note: "Noisy web crawl — LM pretraining only"
+
+  cc100:
+    enabled: false
+    type: download
+    trust: 3
+    priority: P4
+    category: corpus
+    note: "Very large — use streaming + limit"
